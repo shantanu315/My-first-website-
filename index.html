@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maurya AI Agent</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101322;color:white;font-family:Arial,sans-serif;padding:18px}
+header{text-align:center;padding:20px;background:linear-gradient(135deg,#7138e8,#087cf0);border-radius:18px}
+h1{margin:5px;font-size:29px}
+p{color:#ddd}
+.card{background:#1d2336;padding:17px;border-radius:15px;margin-top:17px}
+input,textarea{width:100%;padding:13px;margin:8px 0;background:#101322;border:1px solid #555;color:white;border-radius:9px;font-size:16px}
+button{background:#7138e8;color:white;border:0;padding:13px;border-radius:9px;font-size:16px;width:100%;margin-top:8px;font-weight:bold}
+.result{background:#101322;padding:13px;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px}
+.small{font-size:13px;color:#aaa}
+</style>
+</head>
+<body>
+<header>
+<h1>🚀 Maurya AI</h1>
+<p>YouTube Growth Assistant</p>
+<b>आपका अपना AI Agent ❤️</b>
+</header>
+
+<div class="card">
+<h3>🎯 YouTube Video Title Generator</h3>
+<input id="topic" placeholder="वीडियो का विषय लिखें">
+<button onclick="titles()">Best Titles बनाएं</button>
+<div id="titleResult" class="result">यहाँ आपके टाइटल आएंगे।</div>
+</div>
+
+<div class="card">
+<h3>🔥 Hashtag Generator</h3>
+<input id="tagtopic" placeholder="वीडियो का विषय लिखें">
+<button onclick="tags()">Best Hashtags बनाएं</button>
+<div id="tagResult" class="result">यहाँ Hashtags आएंगे।</div>
+</div>
+
+<div class="card">
+<h3>📝 Video Description</h3>
+<input id="descTopic" placeholder="वीडियो का विषय">
+<button onclick="description()">Description बनाएं</button>
+<div id="descResult" class="result">यहाँ Description आएगा।</div>
+</div>
+
+<div class="card">
+<h3>💬 Comment Reply Assistant</h3>
+<textarea id="comment" placeholder="YouTube Comment यहाँ लिखें"></textarea>
+<button onclick="reply()">Reply बनाएं</button>
+<div id="replyResult" class="result">यहाँ जवाब आएगा।</div>
+</div>
+
+<div class="card">
+<h3>📈 Channel Growth Tips</h3>
+<p>1. नियमित और अच्छी वीडियो बनाएं।</p>
+<p>2. आकर्षक Thumbnail बनाएं।</p>
+<p>3. वीडियो के पहले कुछ सेकंड अच्छे रखें।</p>
+<p>4. दर्शकों के कमेंट का जवाब दें।</p>
+<p>5. YouTube Analytics से प्रदर्शन समझें।</p>
+</div>
+
+<p class="small" style="text-align:center">Maurya AI Agent © 2026 | Made with ❤️</p>
+
+<script>
+function titles(){
+let t=document.getElementById('topic').value.trim();
+if(!t)return alert('वीडियो का विषय लिखें');
+document.getElementById('titleResult').innerText=
+`1. ${t} | पूरी जानकारी हिंदी में
+2. ${t} कैसे करें? जानिए आसान तरीका
+3. ${t} के 5 जरूरी टिप्स
+4. क्या आप ${t} के बारे में जानते हैं?
+5. ${t} की पूरी सच्चाई`;
+}
+function tags(){
+let t=document.getElementById('tagtopic').value.trim();
+if(!t)return alert('विषय लिखें');
+let words=t.replace(/[^\p{L}\p{N} ]/gu,'').split(/\s+/).filter(Boolean);
+document.getElementById('tagResult').innerText=
+'#'+words.join('')+' #YouTube #Hindi #India #Tutorial #Shorts #MauryaAI';
+}
+function description(){
+let t=document.getElementById('descTopic').value.trim();
+if(!t)return alert('विषय लिखें');
+document.getElementById('descResult').innerText=
+`नमस्कार दोस्तों! ❤️
+
+आज की वीडियो में हम जानेंगे ${t} के बारे में।
+
+वीडियो पसंद आए तो Like करें और अपने विचार Comment में बताएं।
+
+ऐसी ही जानकारी के लिए चैनल Subscribe करें।
+
+धन्यवाद! 🙏`;
+}
+function reply(){
+let c=document.getElementById('comment').value.trim();
+if(!c)return alert('Comment लिखें');
+document.getElementById('replyResult').innerText=
+`आपके प्यार और समर्थन के लिए बहुत-बहुत धन्यवाद! ❤️ आपका कमेंट हमारे लिए बहुत महत्वपूर्ण है। ऐसे ही जुड़े रहिए। 🙏`;
+}
+</script>
+</body>
+</html>
